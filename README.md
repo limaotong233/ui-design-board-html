@@ -1,54 +1,145 @@
 # UI Design Board HTML
 
-一个遵循 `SKILL.md` 规范的通用 AI Agent 技能：根据原型文档、截图、现有路由或需求描述，生成单文件移动端 UI Design Board HTML。
+[中文说明](README.zh-CN.md)
 
-本技能不绑定特定模型、客户端或 Agent 平台。只要平台支持类似 `SKILL.md` 的技能/提示词扩展机制，就可以将它作为工作流指令使用。
+A portable Agent Skill that turns product requirements, prototypes, screenshots, routes, or user stories into a single-file mobile UI design board in HTML.
 
-## 特性
+It follows the `SKILL.md` format used by Agent Skills-compatible tools. The core skill does not require a specific model, SDK, framework, runtime, external asset, or MCP server.
 
-- 340×734 手机画板网格
-- 默认、加载、空、错误及其他关键状态
-- 单文件、零依赖、纯 HTML/CSS
-- 中文友好，适合评审和交付
+## Features
 
-## 安装
+- 340×734 mobile phone artboards arranged in a responsive grid
+- Default, loading, empty, error, permission, validation, and other key states
+- Single-file, zero-dependency HTML output
+- Pure HTML/CSS UI mockups with a system-font stack
+- Chinese-friendly copy and layout, while supporting any language in the input
+- Static visual output for review, handoff, and product discussion
 
-将本仓库目录复制到目标 Agent 平台的 skills 目录，并保持目录名为 `ui-design-board-html`。具体目录以目标平台的技能加载规则为准，例如：
+## Compatibility
+
+The core file is `SKILL.md`. It can be used by any Agent platform that supports the Agent Skills format or a compatible prompt/skill directory, including:
+
+- Codex
+- Claude Code
+- Claude.ai Skills
+- Other tools that load a folder containing `SKILL.md`
+
+Platform-specific metadata in `agents/openai.yaml` is optional. Platforms that do not use it can ignore the file.
+
+## Installation
+
+### Codex
+
+Using GitHub CLI:
 
 ```bash
-# 以某个平台的 skills 目录为例
-cp -R ui-design-board-html "$HOME/.agent/skills/ui-design-board-html"
+gh skill install limaotong233/ui-design-board-html ui-design-board-html \
+  --agent codex --scope user
 ```
 
-安装后重启 Agent 或重新加载技能列表。也可以直接读取 `SKILL.md`，将其内容作为系统提示词或项目级 Agent 指令使用。
+Manual installation:
 
-## 使用
+```bash
+mkdir -p "$HOME/.codex/skills"
+git clone https://github.com/limaotong233/ui-design-board-html.git \
+  "$HOME/.codex/skills/ui-design-board-html"
+```
+
+For project-local use, place the skill in the project skill directory supported by your Codex surface.
+
+### Claude Code
+
+Using GitHub CLI:
+
+```bash
+gh skill install limaotong233/ui-design-board-html ui-design-board-html \
+  --agent claude-code --scope user
+```
+
+Manual user-level installation:
+
+```bash
+mkdir -p "$HOME/.claude/skills"
+git clone https://github.com/limaotong233/ui-design-board-html.git \
+  "$HOME/.claude/skills/ui-design-board-html"
+```
+
+For a project-shared installation, clone it to:
+
+```bash
+mkdir -p .claude/skills
+git clone https://github.com/limaotong233/ui-design-board-html.git \
+  .claude/skills/ui-design-board-html
+```
+
+Restart the Agent or start a new session after installation if the platform does not support live skill reloads.
+
+### Other Agent platforms
+
+Copy the repository directory into the platform's skill directory, or provide `SKILL.md` as a reusable system/project instruction. Keep the directory name as `ui-design-board-html` when the platform requires the folder name to match the `name` field.
+
+## Usage
+
+If the platform supports explicit skill invocation:
 
 ```text
-$ui-design-board-html 根据这份原型文档铺开所有页面和状态，生成设计板。
+$ui-design-board-html Generate a complete mobile UI design board from this prototype, including all important page states.
 ```
 
-如果目标平台不支持 `$skill-name` 语法，可直接使用自然语言触发：
+Natural-language invocation also works:
 
 ```text
-根据这份原型文档，使用 UI Design Board HTML 工作流铺开所有页面和状态，生成单文件设计板。
+Use the UI Design Board HTML workflow to lay out every page and important state from this prototype as a single static HTML design board.
 ```
 
-技能会先确认画板清单，再输出一个 `{项目名}-design-board.html` 文件。
+The skill first identifies the artboard list, then produces `{project-name}-design-board.html`.
 
-## 目录
+## Expected input
+
+The skill can work from:
+
+- Product requirements or Markdown documents
+- Screenshots and visual references
+- Existing route tables or page directories
+- User stories and acceptance criteria
+- A concise verbal page/state description
+
+## Output rules
+
+- One standalone HTML file
+- No external CSS, JavaScript, fonts, or image URLs
+- Mobile artboards ordered by product flow
+- Each page's variants grouped together
+- Key states represented visually rather than implemented as business logic
+
+## Repository structure
 
 ```text
 ui-design-board-html/
 ├── SKILL.md
 ├── README.md
+├── README.zh-CN.md
 ├── LICENSE
 └── agents/
-    └── openai.yaml  # 可选的 OpenAI 兼容界面元数据
+    └── openai.yaml  # Optional OpenAI-compatible UI metadata
 ```
 
-`SKILL.md` 是核心文件；`agents/openai.yaml` 仅供支持该元数据格式的平台使用，其他平台可以忽略。
+## Development
 
-## 许可证
+The skill is instruction-only and has no build step. Before submitting a change:
 
-MIT License，详见 [LICENSE](LICENSE)。
+1. Check that `SKILL.md` starts with valid YAML frontmatter.
+2. Keep `name` lowercase, hyphenated, and consistent with the directory name.
+3. Keep the description specific enough for automatic activation.
+4. Check Markdown code blocks and links.
+5. Test the skill with at least one document-based input and one screenshot-based input.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
+
+## Platform documentation
+
+- [Codex](https://developers.openai.com/codex/use-cases)
+- [Claude Code skills](https://code.claude.com/docs/en/slash-commands)
+- [Claude Skills overview](https://claude.com/docs/skills/overview)
