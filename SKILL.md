@@ -1,6 +1,6 @@
 ---
 name: ui-design-board-html
-description: 根据原型文档、截图、现有路由或需求描述，生成一个零依赖的单文件 HTML UI 设计板，将移动端页面及其默认、加载、空、错误等状态按手机画板网格铺开。当用户说“出设计图”“画 UI”“生成设计板”“铺开所有页面”或“UI design board”时使用。
+description: 一个通用的 AI Agent 技能：根据原型文档、截图、现有路由或需求描述，生成一个零依赖的单文件 HTML UI 设计板，将移动端页面及其默认、加载、空、错误等状态按手机画板网格铺开。当用户说“出设计图”“画 UI”“生成设计板”“铺开所有页面”或“UI design board”时使用。适用于支持 SKILL.md 或类似提示词扩展机制的 Agent 平台。
 ---
 
 # UI Design Board HTML
