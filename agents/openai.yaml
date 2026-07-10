@@ -1,0 +1,8 @@
+interface:
+  display_name: "UI Design Board HTML"
+  short_description: "生成移动端页面状态设计板 HTML"
+  brand_color: "#0071E3"
+  default_prompt: "使用 $ui-design-board-html 根据这份原型或需求生成所有移动端页面状态的静态设计板。"
+
+policy:
+  allow_implicit_invocation: true
